@@ -1,0 +1,355 @@
+{
+  "dataset_path": "C:\\Users\\hamin\\Desktop\\Data Science Projects\\Ridge Lasso Elastic Net Regression with Ames housing dataset\\data\\Ames_Housing_Data.csv",
+  "gbdt_backend": "HistGradientBoostingRegressor",
+  "shapes": {
+    "full": [
+      2930,
+      80
+    ],
+    "train": [
+      2343,
+      80
+    ],
+    "test": [
+      587,
+      80
+    ],
+    "features": 79
+  },
+  "audit": {
+    "duplicate_rows_in_full": 2,
+    "signature_overlap_train_test": 12,
+    "adv_auc_train_vs_test": 0.49291848348882206,
+    "ks_train_vs_test": {
+      "GrLivArea": {
+        "ks_stat": 0.030195420626593694,
+        "p_value": 0.7712125773482829
+      },
+      "TotalBsmtSF": {
+        "ks_stat": 0.02455648150980555,
+        "p_value": 0.9318370530926303
+      },
+      "1stFlrSF": {
+        "ks_stat": 0.029866047765608673,
+        "p_value": 0.782637517113759
+      },
+      "GarageArea": {
+        "ks_stat": 0.025394793000426803,
+        "p_value": 0.9136766668825556
+      },
+      "LotArea": {
+        "ks_stat": 0.03214693665061974,
+        "p_value": 0.7021606027533239
+      },
+      "YearBuilt": {
+        "ks_stat": 0.03678796749315261,
+        "p_value": 0.534321429929794
+      }
+    }
+  },
+  "benchmark_metrics": [
+    {
+      "model": "Ridge",
+      "oof_rmsle": 0.12110927044509137,
+      "oof_fold_std": 0.012868338723874662,
+      "oof_rmse_dollar": 28673.945622006726,
+      "oof_mae_dollar": 14026.270037068105,
+      "oof_r2_log": 0.910837864002581,
+      "test_rmsle": 0.12778037066015124,
+      "test_rmse_dollar": 29778.090084659172,
+      "test_mae_dollar": 15324.36418105505,
+      "test_r2_log": 0.9052410774350457
+    },
+    {
+      "model": "Lasso",
+      "oof_rmsle": 0.12055256808303877,
+      "oof_fold_std": 0.01305428856905701,
+      "oof_rmse_dollar": 27799.639296275855,
+      "oof_mae_dollar": 13722.448347527277,
+      "oof_r2_log": 0.9116556823080912,
+      "test_rmsle": 0.12792503788218695,
+      "test_rmse_dollar": 29667.47068335474,
+      "test_mae_dollar": 15156.747761938912,
+      "test_r2_log": 0.9050263923452969
+    },
+    {
+      "model": "ElasticNet",
+      "oof_rmsle": 0.12059799613985023,
+      "oof_fold_std": 0.012964462912001566,
+      "oof_rmse_dollar": 27845.88467823802,
+      "oof_mae_dollar": 13748.30090348761,
+      "oof_r2_log": 0.9115890878436396,
+      "test_rmsle": 0.12780056185866823,
+      "test_rmse_dollar": 29591.597667379032,
+      "test_mae_dollar": 15176.415363099171,
+      "test_r2_log": 0.9052111284315876
+    },
+    {
+      "model": "GBDT",
+      "oof_rmsle": 0.1177149749072039,
+      "oof_fold_std": 0.013114344793770251,
+      "oof_rmse_dollar": 21905.54739867314,
+      "oof_mae_dollar": 13379.69403948892,
+      "oof_r2_log": 0.9157656717433085,
+      "test_rmsle": 0.12505371159588097,
+      "test_rmse_dollar": 25334.4133325333,
+      "test_mae_dollar": 14845.547166680302,
+      "test_r2_log": 0.9092419828258873
+    },
+    {
+      "model": "WeightedBlend",
+      "oof_rmsle": 0.11464489344479559,
+      "oof_fold_std": 0.012324959278643988,
+      "oof_rmse_dollar": 23054.10771335761,
+      "oof_mae_dollar": 12704.151455431618,
+      "oof_r2_log": 0.92010214536687,
+      "test_rmsle": 0.12119472756830281,
+      "test_rmse_dollar": 25679.145232787745,
+      "test_mae_dollar": 14147.087568358895,
+      "test_r2_log": 0.9147568911102817
+    },
+    {
+      "model": "RidgeStack",
+      "oof_rmsle": 0.11518158713033165,
+      "oof_fold_std": 0.012305436726139202,
+      "oof_rmse_dollar": 23596.725814305944,
+      "oof_mae_dollar": 12764.473778250047,
+      "oof_r2_log": 0.9193523336194481,
+      "test_rmsle": 0.12117812290748858,
+      "test_rmse_dollar": 25846.129346173868,
+      "test_mae_dollar": 14104.976128708795,
+      "test_r2_log": 0.9147802475049924
+    }
+  ],
+  "blend_weights": {
+    "Ridge": 0.14396534528053562,
+    "Lasso": 0.1461176281072296,
+    "ElasticNet": 0.14400007298037276,
+    "GBDT": 0.565916953631862
+  },
+  "regularization_summary": {
+    "Ridge": {
+      "alpha": 22.695105366946706,
+      "l1_ratio": 0.0,
+      "nonzero_features": 266,
+      "total_features": 266,
+      "sparsity_pct": 0.0
+    },
+    "Lasso": {
+      "alpha": 0.0002580861540418074,
+      "l1_ratio": 1.0,
+      "nonzero_features": 132,
+      "total_features": 266,
+      "sparsity_pct": 50.37593984962406
+    },
+    "ElasticNet": {
+      "alpha": 0.0003039195382313198,
+      "l1_ratio": 0.9,
+      "nonzero_features": 129,
+      "total_features": 266,
+      "sparsity_pct": 51.50375939849624
+    }
+  },
+  "top_elasticnet_coefficients": [
+    {
+      "feature": "cat__RoofMatl_ClyTile",
+      "coef": -0.7873876941683887,
+      "abs_coef": 0.7873876941683887
+    },
+    {
+      "feature": "cat__MiscFeature_Elev",
+      "coef": -0.5891381082230626,
+      "abs_coef": 0.5891381082230626
+    },
+    {
+      "feature": "cat__Neighborhood_GrnHill",
+      "coef": 0.10931844752786692,
+      "abs_coef": 0.10931844752786692
+    },
+    {
+      "feature": "cat__SaleCondition_Abnorml",
+      "coef": -0.10524791480735123,
+      "abs_coef": 0.10524791480735123
+    },
+    {
+      "feature": "cat__MSZoning_A (agr)",
+      "coef": -0.10503928381226921,
+      "abs_coef": 0.10503928381226921
+    },
+    {
+      "feature": "num__GrLivArea",
+      "coef": 0.0938561957619745,
+      "abs_coef": 0.0938561957619745
+    },
+    {
+      "feature": "cat__MSZoning_C (all)",
+      "coef": -0.09137690744710436,
+      "abs_coef": 0.09137690744710436
+    },
+    {
+      "feature": "cat__Exterior1st_BrkFace",
+      "coef": 0.07477079439043717,
+      "abs_coef": 0.07477079439043717
+    },
+    {
+      "feature": "cat__Neighborhood_NridgHt",
+      "coef": 0.07416109375480903,
+      "abs_coef": 0.07416109375480903
+    },
+    {
+      "feature": "cat__Neighborhood_StoneBr",
+      "coef": 0.07212966356389053,
+      "abs_coef": 0.07212966356389053
+    },
+    {
+      "feature": "num__TotalSF",
+      "coef": 0.0708787241060612,
+      "abs_coef": 0.0708787241060612
+    },
+    {
+      "feature": "cat__Neighborhood_NoRidge",
+      "coef": 0.0707976347507349,
+      "abs_coef": 0.0707976347507349
+    },
+    {
+      "feature": "num__OverallQual",
+      "coef": 0.06968356349794119,
+      "abs_coef": 0.06968356349794119
+    },
+    {
+      "feature": "cat__Neighborhood_Crawfor",
+      "coef": 0.06880863980836675,
+      "abs_coef": 0.06880863980836675
+    },
+    {
+      "feature": "cat__Neighborhood_Somerst",
+      "coef": 0.06387251684305668,
+      "abs_coef": 0.06387251684305668
+    }
+  ],
+  "holdout_diagnostics": {
+    "best_model_name": "WeightedBlend",
+    "overall_holdout_metrics": {
+      "rmsle": 0.12119472756830281,
+      "rmse_dollar": 25679.145232787745,
+      "mae_dollar": 14147.087568358895,
+      "r2_log": 0.9147568911102817
+    },
+    "residual_stats": {
+      "mean_log_residual": 0.001986057203868397,
+      "std_log_residual": 0.12117845339472733,
+      "pearson_vs_fitted": 0.05788774007545413,
+      "p_vs_fitted": 0.16130554542694103,
+      "pearson_vs_grlivarea": -0.06838444488089694,
+      "p_vs_grlivarea": 0.0978777624708499,
+      "shapiro_stat": 0.8260938291460758,
+      "shapiro_p": 9.712420796397783e-25
+    },
+    "tier_breakdown": [
+      {
+        "price_tier": "Q1: Budget",
+        "count": 148,
+        "min_usd": 35000.0,
+        "max_usd": 130000.0,
+        "rmsle": 0.14603057091047345,
+        "rmse_dollar": 13893.28897669338,
+        "mae_dollar": 8992.633615688073,
+        "mdape_pct": 5.973176974885652
+      },
+      {
+        "price_tier": "Q2: Mid-Low",
+        "count": 146,
+        "min_usd": 130250.0,
+        "max_usd": 160000.0,
+        "rmsle": 0.12200999541952955,
+        "rmse_dollar": 21870.171410147803,
+        "mae_dollar": 10517.424228444985,
+        "mdape_pct": 4.207170615857699
+      },
+      {
+        "price_tier": "Q3: Mid-High",
+        "count": 146,
+        "min_usd": 160250.0,
+        "max_usd": 213133.0,
+        "rmsle": 0.10424386084562128,
+        "rmse_dollar": 25963.837658981236,
+        "mae_dollar": 12293.16192305165,
+        "mdape_pct": 4.450054716572893
+      },
+      {
+        "price_tier": "Q4: Luxury",
+        "count": 147,
+        "min_usd": 213750.0,
+        "max_usd": 611657.0,
+        "rmsle": 0.10772513074232785,
+        "rmse_dollar": 35975.90805086762,
+        "mae_dollar": 24782.891492423987,
+        "mdape_pct": 6.569523518132228
+      }
+    ],
+    "outlier_sensitivity": {
+      "n_train_outliers_excluded": 2,
+      "n_test_outliers_untouched": 1,
+      "comparison": [
+        {
+          "model": "Ridge",
+          "oof_rmsle_with_outliers": 0.12110927044509137,
+          "oof_rmsle_excl_train_outliers": 0.12279728048645219,
+          "test_rmsle_with_outliers": 0.12778037066015124,
+          "test_rmsle_excl_train_outliers": 0.12907838082989115,
+          "test_delta_rmsle": 0.001298010169739905
+        },
+        {
+          "model": "Lasso",
+          "oof_rmsle_with_outliers": 0.12055256808303877,
+          "oof_rmsle_excl_train_outliers": 0.1237752700927501,
+          "test_rmsle_with_outliers": 0.12792503788218695,
+          "test_rmsle_excl_train_outliers": 0.129414541277291,
+          "test_delta_rmsle": 0.001489503395104036
+        },
+        {
+          "model": "ElasticNet",
+          "oof_rmsle_with_outliers": 0.12059799613985023,
+          "oof_rmsle_excl_train_outliers": 0.12357214202742035,
+          "test_rmsle_with_outliers": 0.12780056185866823,
+          "test_rmsle_excl_train_outliers": 0.1294641012127393,
+          "test_delta_rmsle": 0.0016635393540710697
+        },
+        {
+          "model": "GBDT",
+          "oof_rmsle_with_outliers": 0.1177149749072039,
+          "oof_rmsle_excl_train_outliers": 0.11982679057200947,
+          "test_rmsle_with_outliers": 0.12505371159588097,
+          "test_rmsle_excl_train_outliers": 0.1294854829923952,
+          "test_delta_rmsle": 0.004431771396514239
+        },
+        {
+          "model": "WeightedBlend",
+          "oof_rmsle_with_outliers": 0.11464489344479559,
+          "oof_rmsle_excl_train_outliers": 0.11776684696158378,
+          "test_rmsle_with_outliers": 0.12119472756830281,
+          "test_rmsle_excl_train_outliers": 0.12516246726424832,
+          "test_delta_rmsle": 0.0039677396959455075
+        }
+      ]
+    }
+  },
+  "predictions": {
+    "predictions_path": "C:\\Users\\hamin\\Desktop\\Data Science Projects\\Ridge Lasso Elastic Net Regression with Ames housing dataset\\outputs\\holdout_predictions.csv",
+    "rows": 587,
+    "actual_quantiles": [
+      87375.0,
+      130000.0,
+      160000.0,
+      213441.5,
+      348239.8999999996
+    ],
+    "pred_quantiles": [
+      90978.16756871303,
+      128250.37443338004,
+      159307.77160964414,
+      214082.59819385828,
+      326896.54101948405
+    ]
+  }
+}
