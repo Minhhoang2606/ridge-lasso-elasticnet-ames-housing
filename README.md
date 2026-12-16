@@ -10,7 +10,7 @@ An end-to-end, reproducible tabular regression project on the **Ames Housing Dat
 .
 ├── data/
 │   └── Ames_Housing_Data.csv            # Ames Housing Dataset (2,930 rows, 81 cols)
-├── figures/                             # 9 auto-generated EDA, benchmark & diagnostic PNGs
+├── figures/                             # 10 auto-generated EDA, benchmark & diagnostic PNGs
 ├── outputs/
 │   ├── holdout_predictions.csv          # Validated predictions on 587 untouched holdout homes
 │   └── experiment_summary.json          # Full audit, CV, regularization & diagnostic metrics
@@ -20,9 +20,8 @@ An end-to-end, reproducible tabular regression project on the **Ames Housing Dat
 │   ├── preprocessing.py                 # Fold-isolated feature engineering & transformers
 │   ├── models.py                        # RidgeCV, LassoCV, ElasticNetCV, MultiSeedGBDT & ensembles
 │   ├── diagnostics.py                   # Residual stats, quartile breakdown & outlier sensitivity
-│   └── visualization.py                 # All 9 publication-quality figures
+│   └── visualization.py                 # All 10 publication-quality figures
 ├── ames_regularized_regression.ipynb    # Executed walkthrough notebook with inline plots
-├── article.md                           # Companion technical guide (Sections 1-3 drafted, 4-7 outlined)
 ├── main.py                              # Single-command pipeline entrypoint
 └── requirements.txt
 ```
