@@ -430,12 +430,83 @@ def plot_model_cv_comparison(
             fontsize=8,
         )
 
+    max_top = float(max((df["oof_rmsle"] + df["oof_fold_std"]).max(), df["test_rmsle"].max() if has_test else 0.0))
     ax.set_xticks(x)
     ax.set_xticklabels(df["model"], rotation=15)
     ax.set_ylabel("RMSLE (log1p SalePrice)")
     ax.set_title("Model Benchmark: Ridge, Lasso, Elastic Net, GBDT & Ensembles")
-    ax.set_ylim(0, max(df["oof_rmsle"].max(), df["test_rmsle"].max() if has_test else 0) * 1.18)
-    ax.legend()
+    ax.set_ylim(0, max_top * 1.28)
+    ax.legend(loc="upper center", ncol=2, frameon=True)
+    fig.tight_layout()
+    fig.savefig(save_path, dpi=150)
+    plt.close(fig)
+    return save_path
+
+
+def plot_ensemble_diversity_and_weights(
+    bench_res: Dict[str, Any],
+    save_path: Path = FIGURES_DIR / "03b_ensemble_diversity_and_weights.png",
+) -> Path:
+    """
+    Visualize out-of-fold residual correlations alongside optimal SLSQP blend weights.
+
+    Shows why linear models share highly correlated errors while GBDT supplies
+    complementary error diversity that lowers ensemble RMSLE.
+    """
+    save_path.parent.mkdir(parents=True, exist_ok=True)
+    base_models = list(bench_res["blend_weights"].keys())
+    y_log = bench_res["y_train_log"]
+
+    resid_df = pd.DataFrame({
+        m: y_log - bench_res["oof_preds"][m]
+        for m in base_models
+    })
+    corr_mat = resid_df.corr()
+
+    weights_pct = pd.Series({m: 100.0 * w for m, w in bench_res["blend_weights"].items()}).sort_values(ascending=True)
+    linear_share = sum(w for m, w in weights_pct.items() if m != "GBDT")
+    gbdt_share = float(weights_pct.get("GBDT", 0.0))
+
+    fig, axes = plt.subplots(1, 2, figsize=(13.5, 5.2), gridspec_kw={"width_ratios": [1.05, 1.0]})
+
+    # Left panel: OOF residual correlation heatmap across base models
+    ax_hm = axes[0]
+    sns.heatmap(
+        corr_mat,
+        annot=True,
+        fmt=".3f",
+        cmap="YlOrRd",
+        vmin=0.5,
+        vmax=1.0,
+        linewidths=0.6,
+        cbar_kws={"shrink": 0.82},
+        annot_kws={"size": 10},
+        ax=ax_hm,
+    )
+    ax_hm.set_title("Out-of-Fold Residual Correlation Across Base Models")
+    ax_hm.tick_params(axis="x", rotation=15)
+    ax_hm.tick_params(axis="y", rotation=0)
+
+    # Right panel: optimal non-negative simplex blend weights (%)
+    ax_w = axes[1]
+    colors = ["#2ca02c" if m == "GBDT" else "#3b7ddd" for m in weights_pct.index]
+    bars = ax_w.barh(weights_pct.index, weights_pct.values, color=colors, alpha=0.9)
+    for b in bars:
+        ax_w.text(
+            b.get_width() + 1.2,
+            b.get_y() + b.get_height() / 2,
+            f"{b.get_width():.1f}%",
+            va="center",
+            ha="left",
+            fontsize=9.5,
+        )
+
+    ax_w.set_xlim(0, max(weights_pct.max() * 1.24, 70))
+    ax_w.set_xlabel("Simplex Blend Weight (%)")
+    ax_w.set_title(
+        f"Optimal SLSQP Blend Weights (Linear: {linear_share:.1f}% | GBDT: {gbdt_share:.1f}%)"
+    )
+
     fig.tight_layout()
     fig.savefig(save_path, dpi=150)
     plt.close(fig)

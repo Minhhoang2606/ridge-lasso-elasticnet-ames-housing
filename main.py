@@ -22,6 +22,7 @@ from src.diagnostics import run_holdout_diagnostics
 from src.models import run_cv_benchmark
 from src.visualization import (
     plot_collinearity_and_skewness,
+    plot_ensemble_diversity_and_weights,
     plot_feature_distributions,
     plot_high_leverage_outliers,
     plot_holdout_diagnostics,
@@ -115,6 +116,7 @@ def main() -> None:
     print(reg_df.to_string())
 
     plot_model_cv_comparison(bench_res["metrics_df"])
+    plot_ensemble_diversity_and_weights(bench_res)
     plot_regularization_analysis(bench_res["regularization"])
 
     # Holdout residual diagnostics, price-tier error breakdown & training-only outlier sensitivity
