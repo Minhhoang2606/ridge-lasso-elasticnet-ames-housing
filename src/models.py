@@ -2,11 +2,11 @@
 Model factories, 5-fold cross-validation benchmark, ensembling, and regularization diagnostics.
 
 Trains and evaluates Ridge, Lasso, Elastic Net, and multi-seed GBDT under an identical
-leak-free CV protocol, computes nested-OOF weighted blends and Ridge stacking, and
+fold-isolated CV protocol, computes nested-OOF weighted blends and Ridge stacking, and
 extracts sparsity, coefficient, and regularization-path diagnostics.
 """
 
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional
 
 import numpy as np
 import pandas as pd
@@ -30,9 +30,8 @@ class MultiSeedGBDT(BaseEstimator, RegressorMixin):
     available, or scikit-learn's HistGradientBoostingRegressor otherwise.
     """
 
-    def __init__(self, seeds: Optional[List[int]] = None, n_num_features: int = 0):
+    def __init__(self, seeds: Optional[List[int]] = None):
         self.seeds = seeds if seeds is not None else list(SEEDS)
-        self.n_num_features = n_num_features
 
     def _build_single(self, seed: int):
         if HAS_LIGHTGBM:
@@ -53,11 +52,6 @@ class MultiSeedGBDT(BaseEstimator, RegressorMixin):
                 n_jobs=-1,
                 verbosity=-1,
             )
-
-        cat_mask = None
-        if self.n_num_features > 0:
-            # Categorical columns follow numeric columns in build_tree_preprocessor's ColumnTransformer
-            cat_mask = [False] * self.n_num_features
 
         return HistGradientBoostingRegressor(
             max_iter=600,
@@ -275,7 +269,7 @@ def run_cv_benchmark(
             oof_preds[m][va_idx] = preds
             fold_scores[m].append(float(root_mean_squared_error(y_va, preds)))
 
-    # Nested-OOF evaluation for Weighted Blend and Ridge Stacking so ensemble OOF is strictly leak-free
+    # Nested-OOF evaluation for Weighted Blend and Ridge Stacking so ensemble OOF is fold-isolated
     oof_matrix = np.column_stack([oof_preds[m] for m in model_names])
     oof_blend = np.zeros(len(X_train))
     oof_stack = np.zeros(len(X_train))

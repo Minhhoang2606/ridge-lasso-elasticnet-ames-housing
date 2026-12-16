@@ -1,5 +1,5 @@
 """
-Leak-free scikit-learn preprocessing transformers and pipelines for Ames Housing.
+Fold-isolated scikit-learn preprocessing transformers and pipelines for Ames Housing.
 
 All stateful transformations (neighborhood LotFrontage medians, skewness-based
 log1p transforms, imputers, scalers, and encoders) inherit from BaseEstimator and
@@ -189,9 +189,9 @@ def infer_engineered_columns(X_sample: pd.DataFrame) -> Tuple[List[str], List[st
 
 def build_linear_preprocessor(X_sample: pd.DataFrame) -> Pipeline:
     """
-    Build a leak-free preprocessing pipeline tailored for Ridge, Lasso, and Elastic Net.
+    Build a fold-isolated preprocessing pipeline tailored for Ridge, Lasso, and Elastic Net.
 
-    Numerics receive median imputation, fold-fitted log1p skew correction, and RobustScaler;
+    Numerics receive median imputation, fold-fitted log1p skew correction, and StandardScaler;
     categoricals receive most-frequent imputation and dense OneHotEncoder.
     """
     num_cols, cat_cols = infer_engineered_columns(X_sample)
@@ -224,7 +224,7 @@ def build_linear_preprocessor(X_sample: pd.DataFrame) -> Pipeline:
 
 def build_tree_preprocessor(X_sample: pd.DataFrame) -> Pipeline:
     """
-    Build a leak-free preprocessing pipeline tailored for gradient-boosted trees.
+    Build a fold-isolated preprocessing pipeline tailored for gradient-boosted trees.
 
     Preserves numeric NaNs for native missing-value routing and aligns categorical levels
     deterministically via OrdinalEncoder with explicit unknown and missing codes.

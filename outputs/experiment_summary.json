@@ -1,5 +1,5 @@
 {
-  "dataset_path": "C:\\Users\\hamin\\Desktop\\Data Science Projects\\Ridge Lasso Elastic Net Regression with Ames housing dataset\\data\\Ames_Housing_Data.csv",
+  "dataset_path": "data/Ames_Housing_Data.csv",
   "gbdt_backend": "HistGradientBoostingRegressor",
   "shapes": {
     "full": [
@@ -19,7 +19,7 @@
   "audit": {
     "duplicate_rows_in_full": 2,
     "signature_overlap_train_test": 12,
-    "adv_auc_train_vs_test": 0.49291848348882206,
+    "adv_auc_train_vs_test": 0.49112256524018405,
     "ks_train_vs_test": {
       "GrLivArea": {
         "ks_stat": 0.030195420626593694,
@@ -335,7 +335,7 @@
     }
   },
   "predictions": {
-    "predictions_path": "C:\\Users\\hamin\\Desktop\\Data Science Projects\\Ridge Lasso Elastic Net Regression with Ames housing dataset\\outputs\\holdout_predictions.csv",
+    "predictions_path": "outputs/holdout_predictions.csv",
     "rows": 587,
     "actual_quantiles": [
       87375.0,

@@ -92,7 +92,8 @@ def _run_outlier_sensitivity(
             pipe.fit(X_tr, y_tr)
             oof_clean[m][va_idx] = pipe.predict(X_va)
 
-    # Nested OOF blend on cleaned training folds
+    # Fit nested OOF blend weights against full OOF targets (preserving the realistic
+    # validation market mix) while base estimators exclude the training-fold outliers
     oof_mat = np.column_stack([oof_clean[m] for m in model_names])
     oof_blend = np.zeros(len(X_train))
     for tr_idx, va_idx in fold_splits:

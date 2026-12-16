@@ -14,6 +14,14 @@ DATA_DIR = PROJECT_ROOT / "data"
 FIGURES_DIR = PROJECT_ROOT / "figures"
 OUTPUTS_DIR = PROJECT_ROOT / "outputs"
 
+
+def to_project_relative(path: Path) -> str:
+    """Convert paths inside PROJECT_ROOT to portable POSIX relative paths for exported outputs."""
+    try:
+        return path.resolve().relative_to(PROJECT_ROOT).as_posix()
+    except ValueError:
+        return str(path)
+
 # Modeling and cross-validation configuration
 TARGET = "SalePrice"
 RANDOM_STATE = 42

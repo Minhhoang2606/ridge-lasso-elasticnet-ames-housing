@@ -16,7 +16,14 @@ matplotlib.use("Agg")
 import numpy as np
 import pandas as pd
 
-from src.config import FIGURES_DIR, HAS_LIGHTGBM, N_SPLITS, OUTPUTS_DIR, TARGET
+from src.config import (
+    FIGURES_DIR,
+    HAS_LIGHTGBM,
+    N_SPLITS,
+    OUTPUTS_DIR,
+    TARGET,
+    to_project_relative,
+)
 from src.data_loader import audit_train_test_split, load_dataset
 from src.diagnostics import run_holdout_diagnostics
 from src.models import run_cv_benchmark
@@ -62,7 +69,7 @@ def validate_and_save_predictions(
     pred_q = np.quantile(y_pred, [0.05, 0.25, 0.50, 0.75, 0.95])
 
     return {
-        "predictions_path": str(output_path),
+        "predictions_path": to_project_relative(output_path),
         "rows": int(len(out_df)),
         "actual_quantiles": [float(v) for v in actual_q],
         "pred_quantiles": [float(v) for v in pred_q],

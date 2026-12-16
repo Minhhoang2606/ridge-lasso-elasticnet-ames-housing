@@ -1,9 +1,10 @@
 """
-Publication-quality visualizations for EDA, regularized model comparison, and calibration.
+Publication-quality visualizations for EDA, regularized model comparison, and diagnostics.
 
-Generates six figures inside figures/ addressing every visual critique of the original
-notebook: dynamic feature titles, discrete ordinal proportions, normalized neighborhood
-frequencies, regularization paths, sparsity charts, and out-of-fold calibration curves.
+Generates 10 figures inside figures/: raw vs. log1p target transformation, predictor
+collinearity/skewness, high-leverage GrLivArea outliers, stratified split checks, 5-fold
+CV vs. holdout benchmarks, ensemble residual diversity & blend weights, regularization paths/
+sparsity/coefficients, holdout residual diagnostics, and price-tier/outlier sensitivity.
 """
 
 from pathlib import Path

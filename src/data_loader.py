@@ -17,7 +17,14 @@ from sklearn.metrics import roc_auc_score
 from sklearn.model_selection import StratifiedKFold
 from sklearn.preprocessing import OrdinalEncoder
 
-from src.config import DATA_DIR, IMPORTANT_NUMERIC_FEATURES, N_SPLITS, RANDOM_STATE, TARGET
+from src.config import (
+    DATA_DIR,
+    IMPORTANT_NUMERIC_FEATURES,
+    N_SPLITS,
+    RANDOM_STATE,
+    TARGET,
+    to_project_relative,
+)
 
 
 @dataclass
@@ -88,7 +95,7 @@ def load_dataset(train_ratio: float = 0.80, random_state: int = RANDOM_STATE) ->
     )
 
     return DatasetBundle(
-        dataset_path=str(dataset_path),
+        dataset_path=to_project_relative(dataset_path),
         full_df=full_df,
         train_df=train_df,
         test_df=test_df,
@@ -116,21 +123,31 @@ def _adversarial_auc(
 
     cat_cols = X.select_dtypes(include=["object", "category", "string"]).columns.tolist()
     if cat_cols:
-        enc = OrdinalEncoder(
-            handle_unknown="use_encoded_value",
-            unknown_value=-1,
-            encoded_missing_value=-2,
-        )
-        X[cat_cols] = enc.fit_transform(X[cat_cols].astype(str))
+        # Preserve genuine missing values as np.nan while ensuring non-null entries are strings
+        for col in cat_cols:
+            s = X[col].astype("object")
+            X[col] = s.where(s.isna(), s.astype(str))
 
+    # Encode categoricals strictly within each CV fold to keep adversarial ROC-AUC unbiased
     skf = StratifiedKFold(n_splits=n_splits, shuffle=True, random_state=RANDOM_STATE)
     oof = np.zeros(len(X))
     for tr_idx, va_idx in skf.split(X, y):
+        X_tr = X.iloc[tr_idx].copy()
+        X_va = X.iloc[va_idx].copy()
+        if cat_cols:
+            enc = OrdinalEncoder(
+                handle_unknown="use_encoded_value",
+                unknown_value=-1,
+                encoded_missing_value=-2,
+            )
+            X_tr[cat_cols] = enc.fit_transform(X_tr[cat_cols])
+            X_va[cat_cols] = enc.transform(X_va[cat_cols])
+
         clf = HistGradientBoostingClassifier(
             max_depth=4, max_iter=150, learning_rate=0.05, random_state=RANDOM_STATE
         )
-        clf.fit(X.iloc[tr_idx], y[tr_idx])
-        oof[va_idx] = clf.predict_proba(X.iloc[va_idx])[:, 1]
+        clf.fit(X_tr, y[tr_idx])
+        oof[va_idx] = clf.predict_proba(X_va)[:, 1]
 
     return float(roc_auc_score(y, oof))
 

@@ -23,7 +23,9 @@ An end-to-end, reproducible tabular regression project on the **Ames Housing Dat
 │   └── visualization.py                 # All 10 publication-quality figures
 ├── ames_regularized_regression.ipynb    # Executed walkthrough notebook with inline plots
 ├── main.py                              # Single-command pipeline entrypoint
-└── requirements.txt
+├── requirements.txt
+└── tests/
+    └── test_pipeline.py                 # Unit tests for schema & fold-isolated transformers
 ```
 
 ---
@@ -32,7 +34,7 @@ An end-to-end, reproducible tabular regression project on the **Ames Housing Dat
 
 ### Split Balance Audit (`2,343` Train / `587` Untouched Holdout Test)
 - **Exact duplicate feature rows in full dataset**: `2` | **Train/Test structural signature matches**: `12`
-- **5-Fold Adversarial Validation ROC-AUC** (`Train` vs. `Holdout Test`): **`0.4929`** (balanced feature distribution)
+- **5-Fold Adversarial Validation ROC-AUC** (`Train` vs. `Holdout Test`): **`0.4911`** (balanced feature distribution)
 - **Two-Sample KS Tests** (`GrLivArea`, `TotalBsmtSF`, `1stFlrSF`, `GarageArea`, `LotArea`, `YearBuilt`): all $p \ge 0.53$
 
 ### 5-Fold Cross-Validation & Holdout Benchmark (`log1p(SalePrice)`)
@@ -63,10 +65,11 @@ An end-to-end, reproducible tabular regression project on the **Ames Housing Dat
 
 ## Quickstart
 
-Install dependencies and run the full pipeline:
+Install dependencies, run unit tests, and execute the full pipeline:
 
 ```bash
 pip install -r requirements.txt
+python -m unittest discover -s tests -v
 python main.py
 ```
 

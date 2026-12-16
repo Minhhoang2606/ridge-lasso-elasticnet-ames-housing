@@ -19,6 +19,8 @@ from src.config import (
 )
 from src.data_loader import DatasetBundle, audit_train_test_split, load_dataset
 from src.diagnostics import run_holdout_diagnostics
+from src.models import run_cv_benchmark
+from src.preprocessing import build_linear_preprocessor, build_tree_preprocessor
 
 __all__ = [
     "PROJECT_ROOT",
@@ -33,5 +35,8 @@ __all__ = [
     "DatasetBundle",
     "load_dataset",
     "audit_train_test_split",
+    "build_linear_preprocessor",
+    "build_tree_preprocessor",
+    "run_cv_benchmark",
     "run_holdout_diagnostics",
 ]
