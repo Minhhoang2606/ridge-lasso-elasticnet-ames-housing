@@ -19,6 +19,3 @@ ENV/
 # OS files
 .DS_Store
 Thumbs.db
-
-# Local blog draft (published separately on Hashnode)
-article.md
